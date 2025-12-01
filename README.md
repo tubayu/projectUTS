@@ -1,50 +1,35 @@
-# Welcome to your Expo app 👋
+# Selamat Datang di Project Aplikasi Toko Penjualan Sepatu dengan React Native 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Proyek ini dibuat dengan create-expo-app atau Expo Router.
+Tema Proyek ini adalah Tampilan UI Aplikasi Toko Sepatu
 
-## Get started
+# Nama Anggota Kelompok : 
+- I Putu Bayu Widiartana       (220040263)
+- I Kadek Agus Arta            (220040269)
 
-1. Install dependencies
+# Tautan Vidio Youtube Prensentasi Project
+- https://youtu.be/mSLuFCzE0Ig?si=q1GVDSMDd7vMrwri
+
+
+
+## Memulai Proyek Expo
+
+1. Instal dependensi
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Jalankan aplikasi
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+Dalam keluarannya, Anda akan menemukan opsi untuk membuka aplikasi di:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Development build (build pengembangan)
+- Emulator Android
+- Expo Go, sebuah sandbox terbatas untuk mencoba pengembangan aplikasi dengan Expo
+  
+Anda dapat mulai mengembangkan dengan mengedit file-file di dalam direktori app. Proyek ini menggunakan routing berbasis file.

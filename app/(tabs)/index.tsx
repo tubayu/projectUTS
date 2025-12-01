@@ -1,98 +1,191 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Ionicons } from "@expo/vector-icons";
+import { Link } from "expo-router";
+import React from "react";
+import { Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={{ flex: 1 }}>
+      <ScrollView style={{ flex: 1, backgroundColor: "#f5f5f5", padding: 20 }}>
+        {/* HEADER */}
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+          <Image source={require("../../assets/logo.png")} style={{ width: 80, height: 80 }} />
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 25 }}>
+            <TouchableOpacity>
+              <Ionicons name="notifications" size={29} color="#343434ff" />
+            </TouchableOpacity>
+            <Image source={require("../../assets/icon/owi.jpeg")} style={{ width: 70, height: 70, borderRadius: 70 / 2, borderWidth: 3, borderColor: "#6a6a6aff" }} />
+          </View>
+        </View>
+
+        {/* SEARCH BAR */}
+        <View style={{ flexDirection: "row", marginTop: 30, gap: 10 }}>
+          <TextInput
+            placeholder="Cari sepatu..."
+            style={{
+              flex: 1,
+              borderWidth: 1,
+              borderColor: "#ccc",
+              borderRadius: 10,
+              paddingHorizontal: 15,
+              paddingVertical: 10,
+              backgroundColor: "#fff",
+              elevation: 3,
+            }}
+          />
+          <TouchableOpacity style={{ backgroundColor: "#1e88e5", paddingHorizontal: 18, borderRadius: 10, justifyContent: "center", elevation: 3 }}>
+            <Text style={{ color: "#fff", fontFamily: "Roboto-Regular" }}>Cari</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Kategoti */}
+        <View style={{ flexDirection: "row", marginTop: 30, gap: 10 }}>
+          <TouchableOpacity style={styles.kategori}>
+            <Text style={styles.kategoriText}>All</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.kategori}>
+            <Text style={styles.kategoriText}>Running</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.kategori}>
+            <Text style={styles.kategoriText}>Sneakers</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.kategori}>
+            <Text style={styles.kategoriText}>Football</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* CARD PRODUK */}
+        <View style={{ marginTop: 40, gap: 25, marginBottom: 40 }}>
+          {/* CARD 1 */}
+          <View style={styles.card}>
+            <Image source={require("../../assets/shoes/sepatu1.jpeg")} style={styles.image} resizeMode="cover" />
+
+            <Text style={styles.title}>Nike Air Jordan 1 High "Chicago Red Toe"</Text>
+            <Text style={styles.price}>Rp 2.450.000</Text>
+
+            <View style={styles.buttonRow}>
+              <TouchableOpacity style={styles.btnTambah}>
+                <Text style={styles.btnTambahText}>Tambah</Text>
+              </TouchableOpacity>
+
+              <Link href="/detail" asChild>
+                <TouchableOpacity style={styles.btnDetail}>
+                  <Text style={styles.btnDetailText}>Lihat Detail</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
+          </View>
+
+          {/* CARD 2 */}
+          <View style={styles.card}>
+            <Image source={require("../../assets/shoes/sepatu2.jpg")} style={styles.image} resizeMode="cover" />
+
+            <Text style={styles.title}>Nike Dunk Low "Panda" atau "Black White"</Text>
+            <Text style={styles.price}>Rp 3.990.000</Text>
+
+            <View style={styles.buttonRow}>
+              <TouchableOpacity style={styles.btnTambah}>
+                <Text style={styles.btnTambahText}>Tambah</Text>
+              </TouchableOpacity>
+
+              <Link href="/detail" asChild>
+                <TouchableOpacity style={styles.btnDetail}>
+                  <Text style={styles.btnDetailText}>Lihat Detail</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
+          </View>
+
+          {/* CARD 3 */}
+          <View style={styles.card}>
+            <Image source={require("../../assets/shoes/sepatu3.jpg")} style={styles.image} resizeMode="cover" />
+
+            <Text style={styles.title}>Nike Air Jordan 1 Low "University Blue"</Text>
+            <Text style={styles.price}>Rp 2.279.400</Text>
+
+            <View style={styles.buttonRow}>
+              <TouchableOpacity style={styles.btnTambah}>
+                <Text style={styles.btnTambahText}>Tambah</Text>
+              </TouchableOpacity>
+
+              <Link href="/detail" asChild>
+                <TouchableOpacity style={styles.btnDetail}>
+                  <Text style={styles.btnDetailText}>Lihat Detail</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  card: {
+    backgroundColor: "#fff",
+    padding: 15,
+    borderRadius: 15,
+    elevation: 3,
+    marginBottom: 20,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  image: {
+    width: "100%",
+    height: 180,
+    borderRadius: 10,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  title: {
+    fontSize: 18,
+    fontFamily: "Roboto-Bold",
+    marginTop: 10,
+  },
+  price: {
+    fontFamily: "Roboto-Regular",
+    fontSize: 16,
+    color: "#444",
+  },
+  buttonRow: {
+    flexDirection: "row",
+    marginTop: 10,
+    gap: 10,
+  },
+  btnTambah: {
+    flex: 1,
+    backgroundColor: "#000",
+    padding: 10,
+    borderRadius: 10,
+  },
+  btnTambahText: {
+    textAlign: "center",
+    color: "#fff",
+  },
+  btnDetail: {
+    flex: 1,
+    backgroundColor: "#1e88e5",
+    padding: 10,
+    borderRadius: 10,
+  },
+  btnDetailText: {
+    textAlign: "center",
+    color: "#fff",
+  },
+
+  kategori: {
+    flex: 1,
+    backgroundColor: "#fff",
+    padding: 10,
+    borderRadius: 10,
+    elevation: 3,
+  },
+  kategoriText: {
+    textAlign: "center",
+    color: "#000",
+    fontFamily: "Roboto-Regular",
+    fontSize: 12,
   },
 });
